@@ -1,4 +1,4 @@
-package com.example.tecnologias.application.useCases;
+package com.example.tecnologias.application.usecases;
 
 import com.example.tecnologias.domain.exception.DataAccessException;
 import com.example.tecnologias.domain.exception.DuplicateResourceException;
@@ -45,10 +45,13 @@ public class TecnologiaUseCase implements ICreateTecnologiaUseCase {
     }
 
     public Mono<TecnologiaModel>validateTec(TecnologiaModel tecnologiaModel){
-        if (tecnologiaModel.getName() == null || tecnologiaModel.getName().length() > NAME_MAX_LENGTH){
+        if (tecnologiaModel.getName() == null
+                || tecnologiaModel.getName().length() > NAME_MAX_LENGTH){
             return Mono.error(new ValidationException(ERR_NAME_INVALID, "El nombre de la tecnologia es invalido"));
         }
-        if (tecnologiaModel.getDescription().isEmpty() || tecnologiaModel.getDescription().length() > DESCRI_MAX_LENGTH){
+        if (tecnologiaModel.getDescription() == null
+                || tecnologiaModel.getDescription().isEmpty()
+                || tecnologiaModel.getDescription().length() > DESCRI_MAX_LENGTH){
             return Mono.error(new ValidationException(ERR_DESCRI_INVALID, "La descripcion excede el tamaño"));
         }
         return iTecnologiaRepositoryPort.findByName(tecnologiaModel.getName())

@@ -1,14 +1,13 @@
 package com.example.tecnologias.infra.output.r2dbc.adapter.capa;
 
 import com.example.tecnologias.domain.model.TecnologiaModel;
-import com.example.tecnologias.domain.ports.out.ITecnologiaRepositoryPort;
 import com.example.tecnologias.domain.ports.out.capa.IListTecnologiaRepositoryPort;
 import com.example.tecnologias.infra.output.r2dbc.mapper.ITecnologiaMapperEntity;
 import com.example.tecnologias.infra.output.r2dbc.repository.capa.IR2ListTecnologiaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
+
 
 import java.util.List;
 

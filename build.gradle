@@ -2,6 +2,8 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '3.4.5'
 	id 'io.spring.dependency-management' version '1.1.7'
+	id 'jacoco'
+	id 'org.sonarqube' version '4.4.1.3373'
 }
 
 group = 'com.example'
@@ -56,17 +58,43 @@ dependencies {
 	implementation 'org.flywaydb:flyway-database-postgresql'
 
 
+	//SpringDoc - Swagger
+	implementation 'org.springdoc:springdoc-openapi-starter-webflux-ui:2.7.0'
 
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+	testImplementation 'org.mockito:mockito-core:5.11.0'
+	testImplementation 'org.mockito:mockito-junit-jupiter:5.11.0'
+	testImplementation 'io.projectreactor:reactor-test:3.6.2'
 
-
-
-
-
-	testImplementation 'org.springframework.boot:spring-boot-starter-r2dbc-test'
-	//testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
 }
 
 tasks.named('test') {
 	useJUnitPlatform()
 }
+
+jacocoTestReport {
+	reports {
+		xml.required = true
+		html.required = true
+	}
+}
+
+
+sonarqube {
+	properties {
+		property "sonar.projectKey", "micro-tecnologia"
+		property "sonar.projectName", "micro-tecnologia"
+		property "sonar.host.url", "http://localhost:9000"
+		property "sonar.login", "sqp_a6409c87674332585e1f4b0a49d53b0b3e46cbc4"
+		property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
+
+		property "sonar.exclusions",
+				"src/main/java/com/example/tecnologias/domain/exception/**," +
+						"src/main/java/com/example/tecnologias/infra/input/exception/**"
+
+	}
+}
+

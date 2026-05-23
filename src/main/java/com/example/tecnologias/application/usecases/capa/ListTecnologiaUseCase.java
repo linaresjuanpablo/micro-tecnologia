@@ -1,4 +1,4 @@
-package com.example.tecnologias.application.useCases.capa;
+package com.example.tecnologias.application.usecases.capa;
 
 import com.example.tecnologias.domain.model.capa.TecnologiaSummary;
 import com.example.tecnologias.domain.ports.in.capa.IListTecnologiaUseCase;

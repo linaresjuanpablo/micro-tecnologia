@@ -1,25 +1,19 @@
 package com.example.tecnologias.infra.input.exception;
 
+import lombok.Getter;
+
 import java.util.Map;
 
-
+@Getter
 
 public class ErrorResponse {
 
     private String name;
     private String descrption;
-    private Map<String, Object> details;
 
-    public String getName() {
-        return name;
-    }
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public String getDescrption() {
-        return descrption;
     }
 
     public void setDescrption(String descrption) {

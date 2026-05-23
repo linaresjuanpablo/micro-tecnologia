@@ -1,11 +1,5 @@
 package com.example.tecnologias.domain.model;
 
-import lombok.*;
-
-//@Setter
-//@Getter
-//@NoArgsConstructor
-//@AllArgsConstructor
 
 
 public class TecnologiaModel {

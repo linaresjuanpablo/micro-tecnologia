@@ -1,6 +1,10 @@
 package com.example.tecnologias.infra.util;
 
 public class ConstantsConfiguration {
+
+    private ConstantsConfiguration(){
+        throw new UnsupportedOperationException("Utility class");
+    }
     public static final String VALIDATION_ERROR_CODE = "Error_validation";
     public static final String INTERNAL_ERROR_PREFIX = "An unexpected error occurred: ";
 
